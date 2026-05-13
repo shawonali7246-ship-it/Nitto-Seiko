@@ -1,64 +1,13 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/auth/session_local_data.dart';
 import '../../../core/controller/auth_controller.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../signin/view/signin_view.dart';
 
 class SignOutButtonWidget extends StatelessWidget {
   const SignOutButtonWidget({super.key});
-
-  // Keep these in sync with StepsView's keys and key pattern.
-  static const _kLastSeenUid = 'lastSeenUid';
-  static const _kAccountDeletionInProgress = 'accountDeletionInProgress';
-
-  static String _userKey(String uid, String base) =>
-      (uid.isEmpty ? 'anon::$base' : 'uid::$uid::$base');
-
-  static String _ymdNow() {
-    final d = DateTime.now();
-    return '${d.year.toString().padLeft(4, '0')}-'
-        '${d.month.toString().padLeft(2, '0')}-'
-        '${d.day.toString().padLeft(2, '0')}';
-  }
-
-  Future<void> _clearScopedStepPrefsForUid(
-      SharedPreferences prefs,
-      String uid,
-      ) async {
-    final today = _ymdNow();
-    final todayStepsKey = _userKey(uid, 'todaySteps_$today');
-    final lastUploadedYmdKey = _userKey(uid, 'lastUploadedYmd');
-    final lastUploadedStepsKey = _userKey(uid, 'lastUploadedSteps');
-    final lastUploadTsKey = _userKey(uid, 'lastUploadTimestamp');
-
-    await prefs.setInt(todayStepsKey, 0);
-    await prefs.setString(lastUploadedYmdKey, today);
-    await prefs.setInt(lastUploadedStepsKey, 0);
-    await prefs.setInt(lastUploadTsKey, 0);
-  }
-
-  Future<void> _clearLocalSessionData(String uid) async {
-    final prefs = await SharedPreferences.getInstance();
-
-    await prefs.remove('firebase_token');
-    await prefs.remove(_kAccountDeletionInProgress);
-
-    await _clearScopedStepPrefsForUid(prefs, uid);
-    await _clearScopedStepPrefsForUid(prefs, '');
-    await prefs.setString(_kLastSeenUid, '');
-  }
-
-  Future<void> _setAccountDeletionInProgress(bool value) async {
-    final prefs = await SharedPreferences.getInstance();
-    if (value) {
-      await prefs.setBool(_kAccountDeletionInProgress, true);
-    } else {
-      await prefs.remove(_kAccountDeletionInProgress);
-    }
-  }
 
   Future<bool> _showDeleteConfirmation(BuildContext context) async {
     final l10n = context.l10n;
@@ -150,20 +99,15 @@ class SignOutButtonWidget extends StatelessWidget {
 
     try {
       await AuthController().reauthenticateWithPassword(password: password);
-      await _setAccountDeletionInProgress(true);
+      await SessionLocalData.setAccountDeletionInProgress(true);
       await AuthController().deleteCurrentUserAndData();
-      await _clearLocalSessionData(uid);
+      await SessionLocalData.clearLocalSessionData(uid);
 
       if (rootNavigator.mounted && rootNavigator.canPop()) {
         rootNavigator.pop();
       }
-      if (!context.mounted) return;
-      Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(builder: (_) => const SignInView()),
-            (route) => false,
-      );
     } on FirebaseAuthException catch (e) {
-      await _setAccountDeletionInProgress(false);
+      await SessionLocalData.setAccountDeletionInProgress(false);
       if (rootNavigator.mounted && rootNavigator.canPop()) {
         rootNavigator.pop();
       }
@@ -172,7 +116,7 @@ class SignOutButtonWidget extends StatelessWidget {
         context,
       ).showSnackBar(SnackBar(content: Text(_friendlyDeleteError(e, l10n))));
     } catch (e) {
-      await _setAccountDeletionInProgress(false);
+      await SessionLocalData.setAccountDeletionInProgress(false);
       if (rootNavigator.mounted && rootNavigator.canPop()) {
         rootNavigator.pop();
       }
@@ -204,11 +148,7 @@ class SignOutButtonWidget extends StatelessWidget {
                   try {
                     await AuthController().signOut();
                   } catch (_) {}
-                  await _clearLocalSessionData(uid);
-                  if (!context.mounted) return;
-                  Navigator.of(context).pushReplacement(
-                    MaterialPageRoute(builder: (_) => const SignInView()),
-                  );
+                  await SessionLocalData.clearLocalSessionData(uid);
                 },
                 icon: const Icon(Icons.logout, color: Colors.red),
                 label: Text(

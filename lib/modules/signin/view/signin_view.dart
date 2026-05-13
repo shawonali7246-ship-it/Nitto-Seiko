@@ -2,7 +2,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:nittoseiko_health_care/core/controller/auth_controller.dart';
-import 'package:nittoseiko_health_care/core/main/view/main_view.dart';
 import 'package:nittoseiko_health_care/modules/signin/widgets/signin_button_widget.dart';
 import 'package:nittoseiko_health_care/modules/signup/view/signup_view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -65,7 +64,7 @@ class _SignInViewState extends State<SignInView> {
               try {
                 await FirebaseAuth.instance.signOut();
               } catch (_) {}
-              if (!mounted) return;
+              if (!ctx.mounted) return;
               Navigator.of(ctx).pop();
             },
             child: Text(l10n.t('ok')),
@@ -121,12 +120,6 @@ class _SignInViewState extends State<SignInView> {
         final prefs = await SharedPreferences.getInstance();
         await prefs.setString('firebase_token', idToken);
       }
-
-      if (!mounted) return;
-      Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(builder: (_) => const MainView()),
-            (_) => false,
-      );
     } on FirebaseAuthException catch (e) {
       Fluttertoast.showToast(
         msg: _friendlyAuthError(e, l10n),

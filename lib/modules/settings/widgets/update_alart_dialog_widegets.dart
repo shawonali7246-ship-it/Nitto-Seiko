@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/utils/gender_options.dart';
 import '../../../core/values/app_style.dart';
 import '../../../l10n/app_localizations.dart';
 
@@ -23,7 +24,7 @@ class UpdateAlartDialogWidegets extends StatefulWidget {
 class _UpdateAlartDialogWidegetsState extends State<UpdateAlartDialogWidegets> {
   late final TextEditingController _controller;
   DateTime? _selectedDate;
-  String? _selectedGender; // 'Male' | 'Female' | 'Other', etc.
+  String? _selectedGender;
 
   @override
   void initState() {
@@ -39,9 +40,7 @@ class _UpdateAlartDialogWidegetsState extends State<UpdateAlartDialogWidegets> {
       }
     }
     if (_isGender) {
-      _selectedGender = widget.initialValue?.isNotEmpty == true
-          ? widget.initialValue
-          : null;
+      _selectedGender = GenderOptions.normalize(widget.initialValue);
     }
   }
 
@@ -54,8 +53,8 @@ class _UpdateAlartDialogWidegetsState extends State<UpdateAlartDialogWidegets> {
   // ----- Helpers -----
   bool get _isNumeric =>
       _lc(widget.title) == 'height' ||
-          _lc(widget.title) == 'weight' ||
-          _lc(widget.title) == 'step goal';
+      _lc(widget.title) == 'weight' ||
+      _lc(widget.title) == 'step goal';
 
   bool get _isBirthday =>
       ['birthday', 'date of birth', 'dob'].contains(_lc(widget.title));
@@ -117,8 +116,8 @@ class _UpdateAlartDialogWidegetsState extends State<UpdateAlartDialogWidegets> {
       case 'company name':
         return 'companyName';
       default:
-      // Fallback: try a safe camelCase-ish key
-      // e.g. "Some Field" -> "someField"
+        // Fallback: try a safe camelCase-ish key
+        // e.g. "Some Field" -> "someField"
         final parts = widget.title.trim().split(RegExp(r'\s+'));
         if (parts.isEmpty) return _lc(widget.title);
         final first = parts.first.toLowerCase();
@@ -145,7 +144,7 @@ class _UpdateAlartDialogWidegetsState extends State<UpdateAlartDialogWidegets> {
       setState(() {
         _selectedDate = picked;
         _controller.text =
-        '${picked.year.toString().padLeft(4, '0')}-'
+            '${picked.year.toString().padLeft(4, '0')}-'
             '${picked.month.toString().padLeft(2, '0')}-'
             '${picked.day.toString().padLeft(2, '0')}';
       });
@@ -206,41 +205,34 @@ class _UpdateAlartDialogWidegetsState extends State<UpdateAlartDialogWidegets> {
       ),
       content: _isBirthday
           ? TextField(
-        controller: _controller,
-        readOnly: true,
-        decoration: InputDecoration(
-          hintText: l10n.t('selectBirthdate'),
-          suffixIcon: IconButton(
-            icon: const Icon(Icons.calendar_today),
-            onPressed: _pickDate,
-          ),
-        ),
-        onTap: _pickDate,
-      )
+              controller: _controller,
+              readOnly: true,
+              decoration: InputDecoration(
+                hintText: l10n.t('selectBirthdate'),
+                suffixIcon: IconButton(
+                  icon: const Icon(Icons.calendar_today),
+                  onPressed: _pickDate,
+                ),
+              ),
+              onTap: _pickDate,
+            )
           : _isGender
           ? DropdownButtonFormField<String>(
-        value: _selectedGender,
-        items: [
-          DropdownMenuItem(value: 'Male', child: Text(l10n.t('male'))),
-          DropdownMenuItem(
-            value: 'Female',
-            child: Text(l10n.t('female')),
-          ),
-          DropdownMenuItem(value: 'Other', child: Text(l10n.t('other'))),
-        ],
-        onChanged: (v) => setState(() => _selectedGender = v),
-        decoration: InputDecoration(hintText: l10n.t('selectGender')),
-      )
+              initialValue: _selectedGender,
+              items: GenderOptions.dropdownItems(l10n),
+              onChanged: (v) => setState(() => _selectedGender = v),
+              decoration: InputDecoration(hintText: l10n.t('selectGender')),
+            )
           : TextField(
-        controller: _controller,
-        keyboardType: _isNumeric
-            ? TextInputType.number
-            : TextInputType.text,
-        decoration: InputDecoration(
-          hintText: '${l10n.t('update')} $localizedTitle',
-          hintStyle: subTitleTextStyleGray,
-        ),
-      ),
+              controller: _controller,
+              keyboardType: _isNumeric
+                  ? TextInputType.number
+                  : TextInputType.text,
+              decoration: InputDecoration(
+                hintText: '${l10n.t('update')} $localizedTitle',
+                hintStyle: subTitleTextStyleGray,
+              ),
+            ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),

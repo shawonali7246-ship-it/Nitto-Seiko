@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
 import '../l10n/locale_controller.dart';
+import 'auth/authenticated_session_gate.dart';
 import '../modules/signin/view/verify_email_view.dart';
 import '../modules/signin/view/reset_password_view.dart';
 import '../modules/signin/view/signin_view.dart';
@@ -115,7 +116,7 @@ class _MyAppState extends State<MyApp> {
             return const SignInView();
           }
 
-          return const MainView();
+          return AuthenticatedSessionGate(user: user, child: const MainView());
         },
       ),
     );

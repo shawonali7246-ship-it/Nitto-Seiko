@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nittoseiko_health_care/core/values/app_style.dart';
 
+import '../../../core/utils/gender_options.dart';
 import '../../../l10n/app_localizations.dart';
 
 class GenderDropdownWidget extends StatelessWidget {
@@ -28,15 +29,8 @@ class GenderDropdownWidget extends StatelessWidget {
           borderSide: BorderSide(color: Colors.black, width: 1),
         ),
       ),
-      value: selectedGender,
-      items: [
-        DropdownMenuItem<String>(value: 'Male', child: Text(l10n.t('male'))),
-        DropdownMenuItem<String>(
-          value: 'Female',
-          child: Text(l10n.t('female')),
-        ),
-        DropdownMenuItem<String>(value: 'Other', child: Text(l10n.t('other'))),
-      ].toList(),
+      initialValue: GenderOptions.normalize(selectedGender),
+      items: GenderOptions.dropdownItems(l10n),
       onChanged: onChanged,
       validator: (value) => (value == null || value.isEmpty)
           ? l10n.t('pleaseSelectGender')

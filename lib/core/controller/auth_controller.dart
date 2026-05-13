@@ -41,7 +41,7 @@ class AuthController {
         throw FirebaseAuthException(
           code: 'email-not-verified',
           message:
-          'Please verify your email address before signing in. Check your inbox.',
+              'Please verify your email address before signing in. Check your inbox.',
         );
       }
 
@@ -159,7 +159,7 @@ class AuthController {
         throw FirebaseAuthException(
           code: 'company-key-missing',
           message:
-          'This company does not have a security key configured. Contact an admin.',
+              'This company does not have a security key configured. Contact an admin.',
         );
       }
       if (keyStatus != 'active') {
@@ -235,7 +235,7 @@ class AuthController {
           throw FirebaseAuthException(
             code: e.code,
             message:
-            'This email is already registered. Try signing in instead.',
+                'This email is already registered. Try signing in instead.',
           );
         case 'invalid-email':
           throw FirebaseAuthException(
@@ -255,7 +255,7 @@ class AuthController {
         case 'invalid-nickname':
           rethrow;
 
-      // New company/key validation codes:
+        // New company/key validation codes:
         case 'invalid-company':
         case 'company-inactive':
         case 'company-key-missing':
@@ -294,8 +294,8 @@ class AuthController {
         .snapshots()
         .map(
           (doc) =>
-      ((doc.data()?['role'] ?? '') as String).toLowerCase() == 'admin',
-    );
+              ((doc.data()?['role'] ?? '') as String).toLowerCase() == 'admin',
+        );
   }
 
   Future<String?> getCurrentUserRole() async {
@@ -436,14 +436,14 @@ class AuthController {
 
     final email = user.email?.trim();
     final supportsPassword = user.providerData.any(
-          (info) => info.providerId == EmailAuthProvider.PROVIDER_ID,
+      (info) => info.providerId == EmailAuthProvider.PROVIDER_ID,
     );
 
     if (email == null || email.isEmpty || !supportsPassword) {
       throw FirebaseAuthException(
         code: 'unsupported-provider',
         message:
-        'This account cannot be deleted from the app. Please contact support.',
+            'This account cannot be deleted from the app. Please contact support.',
       );
     }
 
@@ -465,6 +465,9 @@ class AuthController {
 
     try {
       await _deleteAccountLocally(user);
+      try {
+        await _firebaseAuth.signOut();
+      } catch (_) {}
     } on FirebaseAuthException {
       rethrow;
     } catch (e) {
@@ -527,9 +530,9 @@ class AuthController {
   }
 
   Future<void> _deleteQueryDocs(
-      Query<Map<String, dynamic>> query, {
-        int batchSize = 300,
-      }) async {
+    Query<Map<String, dynamic>> query, {
+    int batchSize = 300,
+  }) async {
     while (true) {
       final snapshot = await query.limit(batchSize).get();
 

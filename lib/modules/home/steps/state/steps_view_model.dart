@@ -5,8 +5,8 @@ import 'package:flutter/foundation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../../core/auth/session_local_data.dart';
 import '../data/health_repository.dart';
 import '../platform/steps_service_channel.dart';
 import '../platform/battery_opt_channel.dart';
@@ -25,18 +25,17 @@ class StepsViewModel extends ChangeNotifier {
   final _repo = HealthRepository();
   final _fs = FirebaseFirestore.instance;
   final _auth = FirebaseAuth.instance;
-  static const _kAccountDeletionInProgress = 'accountDeletionInProgress';
 
   StepsState _state = StepsState.initial;
   int _stepsToday = 0;
   int _dailyGoal = 10000;
   String _nickName = '';
   String? _error;
+  bool _hasActiveUserDocument = false;
 
   StreamSubscription<User?>? _authSub;
   StreamSubscription<int>? _stepsSub;
   StreamSubscription<DocumentSnapshot<Map<String, dynamic>>>? _userDocSub;
-
   // Periodic uploader (Android: 30s + flush; iOS: 60s HealthKit read)
   Timer? _uploader;
 
@@ -53,12 +52,14 @@ class StepsViewModel extends ChangeNotifier {
     _authSub?.cancel();
     _authSub = _auth.authStateChanges().listen((u) async {
       if (u == null) {
+        _hasActiveUserDocument = false;
         if (Platform.isAndroid) StepsServiceChannel.stop();
         _stepsSub?.cancel();
         _userDocSub?.cancel();
         _uploader?.cancel();
         _stepsToday = 0;
         _dailyGoal = 10000;
+        _nickName = '';
         _set(StepsState.initial);
       } else {
         await _initForUser(u.uid);
@@ -85,15 +86,14 @@ class StepsViewModel extends ChangeNotifier {
       _ymd(DateTime.now().subtract(const Duration(days: 1)));
 
   Future<bool> _isAccountDeletionInProgress() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getBool(_kAccountDeletionInProgress) ?? false;
+    return SessionLocalData.isAccountDeletionInProgress();
   }
 
   Future<void> _uploadDay(String ymd, int steps) async {
     if (await _isAccountDeletionInProgress()) return;
 
     final user = _auth.currentUser;
-    if (user == null) return;
+    if (user == null || !_hasActiveUserDocument) return;
 
     final docId = '${user.uid}_$ymd';
     try {
@@ -188,6 +188,7 @@ class StepsViewModel extends ChangeNotifier {
       // Load user goal if present
       try {
         final snap = await _fs.collection('users').doc(uid).get();
+        _hasActiveUserDocument = snap.exists;
         final g = _parseGoal(snap.data()?['stepGoal']);
         if (g != null && g > 0) _dailyGoal = g;
         _nickName = _parseNickName(snap.data()?['nickName']);
@@ -239,7 +240,7 @@ class StepsViewModel extends ChangeNotifier {
   void _listenSteps() {
     _stepsSub?.cancel();
     _stepsSub = _repo.watchLiveSteps().listen(
-          (v) {
+      (v) {
         if (v >= _stepsToday) {
           _stepsToday = v; // UI monotonic within the day
           notifyListeners();
@@ -255,8 +256,20 @@ class StepsViewModel extends ChangeNotifier {
   void _listenUserDoc(String uid) {
     _userDocSub?.cancel();
     _userDocSub = _fs.collection('users').doc(uid).snapshots().listen((
-        snap,
-        ) async {
+      snap,
+    ) async {
+      if (!snap.exists) {
+        _hasActiveUserDocument = false;
+        _nickName = '';
+        _uploader?.cancel();
+        _uploader = null;
+        if (Platform.isAndroid) {
+          await StepsServiceChannel.stop();
+        }
+        return;
+      }
+
+      _hasActiveUserDocument = true;
       _nickName = _parseNickName(snap.data()?['nickName']);
       final ng = _parseGoal(snap.data()?['stepGoal']);
       if (ng != null && ng > 0 && ng != _dailyGoal) {

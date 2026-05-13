@@ -9,12 +9,12 @@ class AppLocalizations {
   static const supportedLocales = [Locale('en'), Locale('ja')];
 
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-  <LocalizationsDelegate<dynamic>>[
-    AppLocalizationsDelegate(),
-    GlobalMaterialLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-  ];
+      <LocalizationsDelegate<dynamic>>[
+        AppLocalizationsDelegate(),
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ];
 
   static AppLocalizations of(BuildContext context) {
     return Localizations.of<AppLocalizations>(context, AppLocalizations) ??
@@ -37,7 +37,7 @@ class AppLocalizations {
       'dontHaveAccount': 'Don\'t have an account? ',
       'forgotPassword': 'Forgot password?',
       'enterEmailToReceiveResetLink':
-      'Enter your email to receive a reset link',
+          'Enter your email to receive a reset link',
       'sendResetLink': 'Send Reset Link',
       'sending': 'Sending...',
       'email': 'Email',
@@ -56,23 +56,23 @@ class AppLocalizations {
       'minimum10Characters': 'Minimum 10 characters',
       'emailNotVerifiedTitle': 'Email not verified',
       'emailNotVerifiedBody':
-      'We found your account ({email}), but the email is not verified yet.',
+          'We found your account ({email}), but the email is not verified yet.',
       'verificationEmailSent': 'Verification email sent.',
       'failedToResend': 'Failed to resend: {error}',
       'passwordResetLinkSent':
-      'Password reset link sent. Open it on this device to finish inside the app.',
+          'Password reset link sent. Open it on this device to finish inside the app.',
       'passwordResetLinkSentTitle': 'Reset link sent',
       'passwordResetLinkSentHelp':
-      'Android requires the user to confirm supported links in system settings. On the next screen, turn on "Open supported links" for this app.',
+          'Android requires the user to confirm supported links in system settings. On the next screen, turn on "Open supported links" for this app.',
       'resendEmail': 'Resend Email',
       'ok': 'OK',
       'openLinkSettings': 'Open Link Settings',
       'couldNotOpenLinkSettings':
-      'Could not open the supported links settings on this device.',
+          'Could not open the supported links settings on this device.',
       'resetYourPassword': 'Reset your password',
       'verifyingResetLink': 'Verifying reset link...',
       'invalidOrExpiredResetLink':
-      'This reset link is invalid or has expired. Please request a new one.',
+          'This reset link is invalid or has expired. Please request a new one.',
       'createNewPasswordFor': 'Create a new password for {email}',
       'newPassword': 'New Password',
       'confirmNewPassword': 'Confirm New Password',
@@ -81,15 +81,15 @@ class AppLocalizations {
       'updatePassword': 'Update Password',
       'updatingPassword': 'Updating password...',
       'passwordResetSuccess':
-      'Password updated. You can now sign in with your new password.',
+          'Password updated. You can now sign in with your new password.',
       'verifyYourEmail': 'Verify your email',
       'verificationLinkSent':
-      'We have sent a verification link to {email}.Please check your inbox and Spam.',
+          'We have sent a verification link to {email}.Please check your inbox and Spam.',
       'verifyingEmailLink': 'Verifying email link...',
       'invalidOrExpiredVerificationLink':
-      'This verification link is invalid or has expired. Please request a new verification email.',
+          'This verification link is invalid or has expired. Please request a new verification email.',
       'emailVerifiedSuccess':
-      'Email verified for {email}. You can now sign in.',
+          'Email verified for {email}. You can now sign in.',
       'goToSignIn': 'Go to Sign In',
       'wait30s': 'Wait 30s...',
       'yourFullName': 'Your Full Name',
@@ -98,6 +98,7 @@ class AppLocalizations {
       'heightCm': 'Height (cm)',
       'weightKg': 'Weight (KG)',
       'stepGoal': 'Step Goal',
+      'stepCountPerDay': 'Step Count (Per Day)',
       'company': 'Company',
       'companySecurityKey': 'Company Security Key',
       'companySecurityKeyRequired': 'Company Security Key is required',
@@ -136,19 +137,19 @@ class AppLocalizations {
       'deleteNow': 'Delete Now',
       'areYouSure': 'Are you sure?',
       'deleteAccountWarning':
-      'If you delete, all your progress regarding step counting summary will be deleted.',
+          'If you delete, all your progress regarding step counting summary will be deleted.',
       'signOut': 'Sign out',
       'deleteAccount': 'Delete Account',
       'confirmPasswordTitle': 'Confirm Password',
       'enterPasswordToDeleteAccount':
-      'Enter your password again to delete this account.',
+          'Enter your password again to delete this account.',
       'currentPassword': 'Current Password',
       'deletingAccount': 'Deleting account...',
       'deleteAccountWrongPassword': 'Password is incorrect.',
       'deleteAccountRecentLoginRequired':
-      'Please sign in again, then retry deleting the account.',
+          'Please sign in again, then retry deleting the account.',
       'deleteAccountUnsupportedProvider':
-      'This account cannot be deleted from the app. Please contact support.',
+          'This account cannot be deleted from the app. Please contact support.',
       'deleteAccountFailed': 'Failed to delete account: {error}',
       'versionUnknown': 'Version: Unknown',
       'version': 'Version',
@@ -169,7 +170,7 @@ class AppLocalizations {
       'noEntries': 'No entries.',
       'searchCompanies': 'Search companies...',
       'noActiveCompaniesFound':
-      'No active companies found. Please contact admin.',
+          'No active companies found. Please contact admin.',
       'youAreNotSignedIn': 'You are not signed in.',
       'noProfileDataFound': 'No profile data found.',
       'errorPrefix': 'Error: ',
@@ -178,7 +179,7 @@ class AppLocalizations {
       'firstMessage': 'First Message',
       'pasteLinksAndImageUrlsDirectly': 'Paste links and image URLs directly',
       'typeYourFirstMessageHereYouCanPasteImageUrlsAndLinksDirectly':
-      'Type your first message here. You can paste image URLs and links directly...',
+          'Type your first message here. You can paste image URLs and links directly...',
       'createChat': 'Create Chat',
       'noMessagesYet': 'No messages yet.',
       'chatCreated': 'Chat created',
@@ -257,7 +258,7 @@ class AppLocalizations {
       'passwordResetLinkSent': 'パスワード再設定リンクを送信しました。この端末で開くとアプリ内で再設定できます。',
       'passwordResetLinkSentTitle': '再設定リンクを送信しました',
       'passwordResetLinkSentHelp':
-      'Androidではシステム設定で対応リンクの確認が必要です。次の画面でこのアプリの「対応リンクを開く」を有効にしてください。',
+          'Androidではシステム設定で対応リンクの確認が必要です。次の画面でこのアプリの「対応リンクを開く」を有効にしてください。',
       'resendEmail': 'メールを再送信',
       'ok': 'OK',
       'openLinkSettings': 'リンク設定を開く',
@@ -277,7 +278,7 @@ class AppLocalizations {
       'verificationLinkSent': '{email} に認証リンクを送信しました。受信トレイと迷惑メールを確認してください。',
       'verifyingEmailLink': '認証リンクを確認中...',
       'invalidOrExpiredVerificationLink':
-      'この認証リンクは無効か期限切れです。新しい認証メールをリクエストしてください。',
+          'この認証リンクは無効か期限切れです。新しい認証メールをリクエストしてください。',
       'emailVerifiedSuccess': '{email} のメール認証が完了しました。サインインできます。',
       'goToSignIn': 'サインインへ',
       'wait30s': '30秒待ってください...',
@@ -287,6 +288,7 @@ class AppLocalizations {
       'heightCm': '身長（cm）',
       'weightKg': '体重（kg）',
       'stepGoal': '目標歩数',
+      'stepCountPerDay': '1日の歩数',
       'company': '会社',
       'companySecurityKey': '会社のセキュリティキー',
       'companySecurityKeyRequired': '会社のセキュリティキーは必須です',
@@ -351,7 +353,7 @@ class AppLocalizations {
       'firstMessage': '最初のメッセージ',
       'pasteLinksAndImageUrlsDirectly': 'リンクや画像URLをそのまま貼り付けてください',
       'typeYourFirstMessageHereYouCanPasteImageUrlsAndLinksDirectly':
-      'ここに最初のメッセージを入力してください。画像URLやリンクをそのまま貼り付けできます...',
+          'ここに最初のメッセージを入力してください。画像URLやリンクをそのまま貼り付けできます...',
       'createChat': 'チャットを作成',
       'noMessagesYet': 'まだメッセージはありません。',
       'chatCreated': 'チャットを作成しました',
@@ -434,7 +436,7 @@ class AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
 
   @override
   bool isSupported(Locale locale) => AppLocalizations.supportedLocales.any(
-        (supported) => supported.languageCode == locale.languageCode,
+    (supported) => supported.languageCode == locale.languageCode,
   );
 
   @override

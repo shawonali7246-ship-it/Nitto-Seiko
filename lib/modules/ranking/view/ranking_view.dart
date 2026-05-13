@@ -142,8 +142,8 @@ class AggregatedRankingList extends StatelessWidget {
 
   String _ymd(DateTime d) =>
       '${d.year.toString().padLeft(4, '0')}-'
-          '${d.month.toString().padLeft(2, '0')}-'
-          '${d.day.toString().padLeft(2, '0')}';
+      '${d.month.toString().padLeft(2, '0')}-'
+      '${d.day.toString().padLeft(2, '0')}';
 
   /// IMPORTANT: filter by ISO 'date' string, not 'timestamp'
   Stream<QuerySnapshot<Map<String, dynamic>>> _query() {
@@ -158,8 +158,8 @@ class AggregatedRankingList extends StatelessWidget {
   }
 
   Future<Map<String, Map<String, dynamic>>> _fetchProfiles(
-      List<String> uids,
-      ) async {
+    List<String> uids,
+  ) async {
     final db = FirebaseFirestore.instance;
     final result = <String, Map<String, dynamic>>{};
     const chunkSize = 10;
@@ -184,8 +184,8 @@ class AggregatedRankingList extends StatelessWidget {
   }
 
   Future<List<Map<String, dynamic>>> _buildRanking(
-      List<QueryDocumentSnapshot<Map<String, dynamic>>> docs,
-      ) async {
+    List<QueryDocumentSnapshot<Map<String, dynamic>>> docs,
+  ) async {
     final Map<String, Map<String, dynamic>> agg = {};
     for (final doc in docs) {
       final d = doc.data();
@@ -221,12 +221,16 @@ class AggregatedRankingList extends StatelessWidget {
 
     for (final uid in uids) {
       final fromProfile = profiles[uid];
-      if (fromProfile != null) {
-        final profileName = (fromProfile['name'] as String).trim();
-        if (profileName.isNotEmpty) agg[uid]!['name'] = profileName;
-        final profilePhoto = (fromProfile['photoUrl'] as String);
-        if (profilePhoto.isNotEmpty) agg[uid]!['photoUrl'] = profilePhoto;
+      if (fromProfile == null) {
+        agg.remove(uid);
+        continue;
       }
+
+      final profileName = (fromProfile['name'] as String).trim();
+      if (profileName.isNotEmpty) agg[uid]!['name'] = profileName;
+      final profilePhoto = (fromProfile['photoUrl'] as String);
+      if (profilePhoto.isNotEmpty) agg[uid]!['photoUrl'] = profilePhoto;
+
       if ((agg[uid]!['name'] as String).trim().isEmpty) {
         agg[uid]!['name'] = 'Unknown';
       }
@@ -269,6 +273,9 @@ class AggregatedRankingList extends StatelessWidget {
               );
             }
             final rankingData = rankingSnap.data ?? const [];
+            if (rankingData.isEmpty) {
+              return Center(child: Text(emptyMessage));
+            }
             return RankingViewList(
               rankingData: rankingData,
               currentUserUid: currentUserUid,

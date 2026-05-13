@@ -33,7 +33,7 @@ class GoalSectionWidgets extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 20),
-            GoalListWidgets(hint: 'Step Count (Per Day)', value: goal),
+            GoalListWidgets(hint: l10n.t('stepCountPerDay'), value: goal),
           ],
         ),
       ),

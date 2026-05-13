@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/utils/gender_options.dart';
 import '../../../core/values/app_style.dart';
 import '../../../l10n/app_localizations.dart';
 import 'personal_list_widgets.dart';
@@ -38,19 +39,6 @@ class AccountSectionWidgets extends StatelessWidget {
     required this.onPressedNickName,
   });
 
-  String _localizedGender(AppLocalizations l10n, String value) {
-    switch (value.trim().toLowerCase()) {
-      case 'male':
-        return l10n.t('male');
-      case 'female':
-        return l10n.t('female');
-      case 'other':
-        return l10n.t('other');
-      default:
-        return value;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -82,7 +70,7 @@ class AccountSectionWidgets extends StatelessWidget {
             ),
             PersonalListWidgets(
               hint: l10n.t('gender'),
-              data: _localizedGender(l10n, gender),
+              data: GenderOptions.localizedLabel(l10n, gender),
               onPressed: onPressedGender,
             ),
             PersonalListWidgets(
@@ -103,7 +91,7 @@ class AccountSectionWidgets extends StatelessWidget {
             PersonalListWidgets(
               hint: l10n.t('companyName'),
               data: companyName,
-              dataStyle: subTitleTextStyleGray,
+              dataStyle: subTitleTextStyleBlack,
               onPressed: onPressedCompanyName,
             ),
             PersonalListWidgets(

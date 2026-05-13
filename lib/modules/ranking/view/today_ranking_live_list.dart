@@ -15,8 +15,8 @@ class TodayRankingLiveList extends StatelessWidget {
   }
 
   Future<Map<String, Map<String, dynamic>>> _fetchProfiles(
-      List<String> uids,
-      ) async {
+    List<String> uids,
+  ) async {
     final db = FirebaseFirestore.instance;
     final result = <String, Map<String, dynamic>>{};
     const chunkSize = 10;
@@ -89,19 +89,21 @@ class TodayRankingLiveList extends StatelessWidget {
                   : (int.tryParse(data['steps'].toString()) ?? 0);
 
               final fromProfile = profiles[uid];
+              if (fromProfile == null) continue;
+
               final summaryNickName = (data['nickName'] ?? '')
                   .toString()
                   .trim();
               final photoInline = (data['photoUrl'] ?? '').toString();
 
-              final resolvedName =
-              (fromProfile?['name'] as String?)?.trim().isNotEmpty == true
-                  ? (fromProfile!['name'] as String).trim()
+              final profileName = (fromProfile['name'] as String).trim();
+              final resolvedName = profileName.isNotEmpty
+                  ? profileName
                   : summaryNickName;
 
-              final resolvedPhoto =
-              (fromProfile?['photoUrl'] as String?)?.isNotEmpty == true
-                  ? fromProfile!['photoUrl']
+              final profilePhoto = (fromProfile['photoUrl'] as String);
+              final resolvedPhoto = profilePhoto.isNotEmpty
+                  ? profilePhoto
                   : photoInline;
 
               rows.add({
@@ -113,7 +115,7 @@ class TodayRankingLiveList extends StatelessWidget {
             }
 
             rows.sort(
-                  (a, b) => (b['steps'] as int).compareTo(a['steps'] as int),
+              (a, b) => (b['steps'] as int).compareTo(a['steps'] as int),
             );
             for (var i = 0; i < rows.length; i++) {
               rows[i]['rank'] = i + 1;
@@ -122,6 +124,10 @@ class TodayRankingLiveList extends StatelessWidget {
             if (profSnap.connectionState == ConnectionState.waiting &&
                 rows.isEmpty) {
               return const Center(child: CircularProgressIndicator());
+            }
+
+            if (rows.isEmpty) {
+              return const Center(child: Text('No entries yet for today.'));
             }
 
             return RankingViewList(
