@@ -1,0 +1,25 @@
+current directory: /Users/master/Desktop/nittoseiko_health_care-F/ios/vendor/bundle/ruby/3.3.0/gems/json-2.13.2/ext/json/ext/parser
+/Users/master/.rvm/rubies/ruby-3.3.9/bin/ruby extconf.rb
+checking for rb_enc_interned_str() in ruby/encoding.h... yes
+checking for rb_hash_new_capa() in ruby.h... yes
+checking for rb_hash_bulk_insert() in ruby.h... yes
+checking for strnlen() in string.h... yes
+checking for whether -std=c99 is accepted as CFLAGS... yes
+checking for x86intrin.h... yes
+checking for cpuid.h... yes
+creating Makefile
+
+current directory: /Users/master/Desktop/nittoseiko_health_care-F/ios/vendor/bundle/ruby/3.3.0/gems/json-2.13.2/ext/json/ext/parser
+make DESTDIR\= sitearchdir\=./.gem.20251111-4477-qdrda4 sitelibdir\=./.gem.20251111-4477-qdrda4 clean
+
+current directory: /Users/master/Desktop/nittoseiko_health_care-F/ios/vendor/bundle/ruby/3.3.0/gems/json-2.13.2/ext/json/ext/parser
+make DESTDIR\= sitearchdir\=./.gem.20251111-4477-qdrda4 sitelibdir\=./.gem.20251111-4477-qdrda4
+compiling parser.c
+linking shared-object json/ext/parser.bundle
+
+current directory: /Users/master/Desktop/nittoseiko_health_care-F/ios/vendor/bundle/ruby/3.3.0/gems/json-2.13.2/ext/json/ext/parser
+make DESTDIR\= sitearchdir\=./.gem.20251111-4477-qdrda4 sitelibdir\=./.gem.20251111-4477-qdrda4 install
+/usr/local/opt/coreutils/bin/ginstall -c -m 0755 parser.bundle ./.gem.20251111-4477-qdrda4/json/ext
+
+current directory: /Users/master/Desktop/nittoseiko_health_care-F/ios/vendor/bundle/ruby/3.3.0/gems/json-2.13.2/ext/json/ext/parser
+make DESTDIR\= sitearchdir\=./.gem.20251111-4477-qdrda4 sitelibdir\=./.gem.20251111-4477-qdrda4 clean

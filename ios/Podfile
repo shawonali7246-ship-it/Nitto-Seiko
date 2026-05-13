@@ -1,0 +1,39 @@
+platform :ios, '15.0'
+project 'Runner.xcworkspace'
+# --- Load Flutter's podhelper.rb from the Flutter SDK via Generated.xcconfig ---
+flutter_ios_dir = File.expand_path(File.join(__dir__, 'Flutter'))
+generated_xcconfig = File.join(flutter_ios_dir, 'Generated.xcconfig')
+
+unless File.exist?(generated_xcconfig)
+  raise "
+[Podfile] ios/Flutter/Generated.xcconfig is missing.
+Run `flutter pub get` from the project root to regenerate it before running CocoaPods.
+"
+end
+
+flutter_root_line = File.readlines(generated_xcconfig).find { |l| l.start_with?('FLUTTER_ROOT=') }
+flutter_root = flutter_root_line.split('=', 2)[1].strip
+
+require File.expand_path(File.join(flutter_root, 'packages', 'flutter_tools', 'bin', 'podhelper.rb'))
+
+flutter_ios_podfile_setup
+
+target 'Runner' do
+  use_frameworks! :linkage => :static
+  use_modular_headers!
+  flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
+end
+
+post_install do |installer|
+  # Call Flutter’s hook PER TARGET (works with the older signature)
+  installer.pods_project.targets.each do |t|
+    flutter_additional_ios_build_settings(t)
+  end
+
+  # Force all pods to iOS 15
+  installer.pods_project.targets.each do |t|
+    t.build_configurations.each do |config|
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+    end
+  end
+end

@@ -1,0 +1,34 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "nittoseko-health-care-11eb1",
+          "appId": "1:464042564747:android:c3fa3378d4ba5b7e33888e",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "nittoseko-health-care-11eb1",
+          "configurations": {
+            "android": "1:464042564747:android:c3fa3378d4ba5b7e33888e",
+            "ios": "1:464042564747:ios:c87c6f50270dfac133888e",
+            "web": "1:464042564747:web:0c773a179207cc8c33888e"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "indexes": "firestore.indexes.json"
+  },
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}

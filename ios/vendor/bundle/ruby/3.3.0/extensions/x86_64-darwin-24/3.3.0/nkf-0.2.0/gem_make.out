@@ -1,0 +1,18 @@
+current directory: /Users/master/Desktop/nittoseiko_health_care-F/ios/vendor/bundle/ruby/3.3.0/gems/nkf-0.2.0/ext/nkf
+/Users/master/.rvm/rubies/ruby-3.3.9/bin/ruby extconf.rb
+creating Makefile
+
+current directory: /Users/master/Desktop/nittoseiko_health_care-F/ios/vendor/bundle/ruby/3.3.0/gems/nkf-0.2.0/ext/nkf
+make DESTDIR\= sitearchdir\=./.gem.20251111-4477-qj9frj sitelibdir\=./.gem.20251111-4477-qj9frj clean
+
+current directory: /Users/master/Desktop/nittoseiko_health_care-F/ios/vendor/bundle/ruby/3.3.0/gems/nkf-0.2.0/ext/nkf
+make DESTDIR\= sitearchdir\=./.gem.20251111-4477-qj9frj sitelibdir\=./.gem.20251111-4477-qj9frj
+compiling nkf.c
+linking shared-object nkf.bundle
+
+current directory: /Users/master/Desktop/nittoseiko_health_care-F/ios/vendor/bundle/ruby/3.3.0/gems/nkf-0.2.0/ext/nkf
+make DESTDIR\= sitearchdir\=./.gem.20251111-4477-qj9frj sitelibdir\=./.gem.20251111-4477-qj9frj install
+/usr/local/opt/coreutils/bin/ginstall -c -m 0755 nkf.bundle ./.gem.20251111-4477-qj9frj
+
+current directory: /Users/master/Desktop/nittoseiko_health_care-F/ios/vendor/bundle/ruby/3.3.0/gems/nkf-0.2.0/ext/nkf
+make DESTDIR\= sitearchdir\=./.gem.20251111-4477-qj9frj sitelibdir\=./.gem.20251111-4477-qj9frj clean

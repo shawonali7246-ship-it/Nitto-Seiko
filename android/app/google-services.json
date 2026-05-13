@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "464042564747",
+    "project_id": "nittoseko-health-care-11eb1",
+    "storage_bucket": "nittoseko-health-care-11eb1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:464042564747:android:0e3b023aab53ca8833888e",
+        "android_client_info": {
+          "package_name": "jp.co.nittoseiko.nittoseiko_health_care"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDti6BRZOJsvg2_MzQ-nzw18IPuL4daCrI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:464042564747:android:c3fa3378d4ba5b7e33888e",
+        "android_client_info": {
+          "package_name": "jp.co.nittoseiko.nittoseko_health_care"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDti6BRZOJsvg2_MzQ-nzw18IPuL4daCrI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

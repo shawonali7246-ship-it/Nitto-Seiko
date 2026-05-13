@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "jp.co.nittoseiko.nittoseiko_health_care",
+      "sha256_cert_fingerprints": [
+        "3C:40:EC:F2:CB:EA:8F:87:B0:EB:03:6B:8A:05:08:A4:52:8B:00:DD:82:DA:67:46:8E:D8:3E:E7:18:0B:EC:9B"
+      ]
+    }
+  }
+]
